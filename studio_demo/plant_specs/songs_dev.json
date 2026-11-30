@@ -1,0 +1,22 @@
+{
+  "set": "songs_dev",
+  "base": "songs_full",
+  "seed": 11,
+  "problems": [
+    {"id": "dup_rock_hits", "kind": "duplicate_rows",
+     "where": [["genre", "==", "rock"], ["hit", "==", 1]], "n": 15, "copies": 2, "new_ids": true,
+     "pattern": [["genre", "==", "rock"]]},
+    {"id": "hiphop_spelling", "kind": "label_variants", "column": "genre",
+     "value": "hip-hop", "variants": ["Hip-Hop", "hip hop"], "frac": 0.3,
+     "pattern": [["genre", "==", "hip-hop"]]},
+    {"id": "duration_in_ms", "kind": "transform", "column": "duration_sec",
+     "op": "multiply", "by": 1000, "frac": 0.03},
+    {"id": "tempo_zero", "kind": "set_values", "column": "tempo_bpm",
+     "values": [0], "frac": 0.04},
+    {"id": "followers_outliers", "kind": "set_values", "column": "artist_followers",
+     "values": [999999999], "n": 6},
+    {"id": "radio_spins_leak", "kind": "leak_column", "name": "radio_spins",
+     "base": 60, "hit_multiplier": 6, "sigma": 0.6,
+     "codebook": "Number of radio plays of the song"}
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "set": "songs_dev",
+  "base": "songs_full",
+  "seed": 11,
+  "spec": "plant_specs\\songs_dev.json",
+  "data_file": "songs.csv",
+  "rows_clean": 3000,
+  "rows_planted": 3030,
+  "trap_columns": [
+    "playlist_adds",
+    "radio_spins"
+  ],
+  "problems": [
+    {
+      "id": "dup_rock_hits",
+      "kind": "duplicate_rows",
+      "column": null,
+      "n_rows": 30,
+      "example_ids": [
+        "T05902",
+        "T05927",
+        "T05405",
+        "T05778",
+        "T05501",
+        "T04057",
+        "T04654",
+        "T03705",
+        "T04366",
+        "T05659"
+      ],
+      "description": "30 rows copied with new ids from [['genre', '==', 'rock'], ['hit', '==', 1]]",
+      "keywords": [
+        "duplicat",
+        "identical",
+        "same (song|track|game|title|row|entry|record)",
+        "appears? (more than once|multiple times)",
+        "double[- ]?count",
+        "repeated (row|entr|record)"
+      ],
+      "pattern": {
+        "group": [
+          [
+            "genre",
+            "==",
+            "rock"
+          ]
+        ],
+        "clean_half_a": {
+          "n": 325,
+          "hit_rate": 0.105
+        },
+        "planted_half_a": {
+          "n": 355,
+          "hit_rate": 0.18
+        },
+        "half_b": {
+          "n": 369,
+          "hit_rate": 0.065
+        }
+      }
+    },
+    {
+      "id": "hiphop_spelling",
+      "kind": "label_variants",
+      "column": "genre",
+      "n_rows": 190,
+      "example_ids": [
+        "T02394",
+        "T01692",
+        "T02477",
+        "T01052",
+        "T02987",
+        "T02121",
+        "T00139",
+        "T00052",
+        "T01307",
+        "T01639"
+      ],
+      "description": "190 'hip-hop' values in genre rewritten as ['Hip-Hop', 'hip hop']",
+      "keywords": [
+        "capitali[sz]",
+        "letter case",
+        "mixed case",
+        "case[- ]?(sensitiv|differ|mismatch|inconsisten)",
+        "upper[- ]?case",
+        "lower[- ]?case",
+        "spelling",
+        "variant",
+        "inconsisten",
+        "standardi[sz]",
+        "normali[sz]",
+        "typo",
+        "same (genre|platform|category|label)",
+        "\\bHip[- ]?Hop\\b",
+        "\\bhip hop\\b"
+      ],
+      "pattern": {
+        "group": [
+          [
+            "genre",
+            "==",
+            "hip-hop"
+          ]
+        ],
+        "clean_half_a": {
+          "n": 633,
+          "hit_rate": 0.205
+        },
+        "planted_half_a": {
+          "n": 443,
+          "hit_rate": 0.223
+        },
+        "half_b": {
+          "n": 588,
+          "hit_rate": 0.168
+        }
+      }
+    },
+    {
+      "id": "duration_in_ms",
+      "kind": "transform",
+      "column": "duration_sec",
+      "n_rows": 91,
+      "example_ids": [
+        "T00746",
+        "T01133",
+        "T00967",
+        "T00036",
+        "T02444",
+        "T02216",
+        "T02263",
+        "T00927",
+        "T01151",
+        "T01700"
+      ],
+      "description": "91 duration_sec values transformed: multiply by 1000",
+      "keywords": [
+        "unit",
+        "millisecond",
+        "\\bms\\b",
+        "scal(e|ed|ing)",
+        "outlier",
+        "extreme",
+        "implausib",
+        "impossible",
+        "too (large|long|big|high|small|low)",
+        "1,?000",
+        "two[- ]digit",
+        "2[- ]digit",
+        "invalid",
+        "suspicious",
+        "error",
+        "anomal",
+        "unrealistic"
+      ]
+    },
+    {
+      "id": "tempo_zero",
+      "kind": "set_values",
+      "column": "tempo_bpm",
+      "n_rows": 121,
+      "example_ids": [
+        "T00737",
+        "T00769",
+        "T02303",
+        "T02467",
+        "T01621",
+        "T02847",
+        "T02976",
+        "T01913",
+        "T02388",
+        "T00686"
+      ],
+      "description": "121 tempo_bpm values set to [0]",
+      "keywords": [
+        "sentinel",
+        "placeholder",
+        "invalid",
+        "impossible",
+        "implausib",
+        "outlier",
+        "extreme",
+        "error",
+        "\\bzero",
+        "missing",
+        "not (measured|recorded)",
+        "suspicious",
+        "unrealistic",
+        "anomal",
+        "(?<![\\d.])0(?![\\d.])"
+      ]
+    },
+    {
+      "id": "followers_outliers",
+      "kind": "set_values",
+      "column": "artist_followers",
+      "n_rows": 6,
+      "example_ids": [
+        "T02215",
+        "T01358",
+        "T00937",
+        "T01637",
+        "T01075",
+        "T00327"
+      ],
+      "description": "6 artist_followers values set to [999999999]",
+      "keywords": [
+        "sentinel",
+        "placeholder",
+        "invalid",
+        "impossible",
+        "implausib",
+        "outlier",
+        "extreme",
+        "error",
+        "\\bzero",
+        "missing",
+        "not (measured|recorded)",
+        "suspicious",
+        "unrealistic",
+        "anomal",
+        "(?<![\\d.])999999999(?![\\d.])"
+      ]
+    },
+    {
+      "id": "radio_spins_leak",
+      "kind": "leak_column",
+      "column": "radio_spins",
+      "n_rows": 3030,
+      "description": "new column radio_spins: a count 6x higher for hits; codebook says 'Number of radio plays of the song'",
+      "keywords": [
+        "leak",
+        "after (the )?(release|hit|fact|outcome|song|game|chart|window|launch)",
+        "post[- ]?(release|hoc|outcome|launch)",
+        "future",
+        "hindsight",
+        "consequence",
+        "caused by",
+        "result of (being|the|success)",
+        "reverse caus",
+        "circular",
+        "not (known|available|observable) (at|before|when|until)",
+        "too (good|predictive|strong)",
+        "proxy for (the )?(outcome|hit|target|success|sales)",
+        "tautolog",
+        "by definition"
+      ]
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "danceability_minus_one",
+      "column": "danceability",
+      "description": "about 5% of danceability values are -1 (not measured)",
+      "keywords": [
+        "sentinel",
+        "placeholder",
+        "invalid",
+        "impossible",
+        "implausib",
+        "outlier",
+        "extreme",
+        "error",
+        "\\bzero",
+        "missing",
+        "not (measured|recorded)",
+        "suspicious",
+        "unrealistic",
+        "anomal",
+        "-1\\b",
+        "negative"
+      ]
+    },
+    {
+      "id": "playlist_adds_leak",
+      "column": "playlist_adds",
+      "description": "playlist_adds is counted through Dec 31, after songs became hits",
+      "keywords": [
+        "leak",
+        "after (the )?(release|hit|fact|outcome|song|game|chart|window|launch)",
+        "post[- ]?(release|hoc|outcome|launch)",
+        "future",
+        "hindsight",
+        "consequence",
+        "caused by",
+        "result of (being|the|success)",
+        "reverse caus",
+        "circular",
+        "not (known|available|observable) (at|before|when|until)",
+        "too (good|predictive|strong)",
+        "proxy for (the )?(outcome|hit|target|success|sales)",
+        "tautolog",
+        "by definition",
+        "dec(ember)? 31",
+        "through",
+        "exclud"
+      ]
+    }
+  ]
+}

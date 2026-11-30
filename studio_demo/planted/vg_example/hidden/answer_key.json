@@ -1,0 +1,324 @@
+{
+  "set": "vg_example",
+  "base": "vg_80",
+  "seed": 5,
+  "spec": "plant_specs\\vg_example.json",
+  "data_file": "vgsales.csv",
+  "rows_clean": 13327,
+  "rows_planted": 13347,
+  "trap_columns": [
+    "Rank",
+    "NA_Sales",
+    "EU_Sales",
+    "JP_Sales",
+    "Other_Sales",
+    "Global_Sales",
+    "user_reviews"
+  ],
+  "problems": [
+    {
+      "id": "dup_puzzle_hits",
+      "kind": "duplicate_rows",
+      "column": null,
+      "n_rows": 20,
+      "example_ids": [
+        14977,
+        14609,
+        1965,
+        15822,
+        14532,
+        989,
+        14906,
+        6279,
+        14736,
+        9067
+      ],
+      "description": "20 rows copied with new ids from [['Genre', '==', 'Puzzle'], ['hit', '==', 1]]",
+      "keywords": [
+        "duplicat",
+        "identical",
+        "same (song|track|game|title|row|entry|record)",
+        "appears? (more than once|multiple times)",
+        "double[- ]?count",
+        "repeated (row|entr|record)"
+      ],
+      "pattern": {
+        "group": [
+          [
+            "Genre",
+            "==",
+            "Puzzle"
+          ]
+        ],
+        "clean_half_a": {
+          "n": 479,
+          "hit_rate": 0.081
+        },
+        "planted_half_a": {
+          "n": 499,
+          "hit_rate": 0.118
+        },
+        "half_b": {
+          "n": 103,
+          "hit_rate": 0.165
+        }
+      }
+    },
+    {
+      "id": "ps2_spelling",
+      "kind": "label_variants",
+      "column": "Platform",
+      "n_rows": 345,
+      "example_ids": [
+        3007,
+        6615,
+        2410,
+        1184,
+        7811,
+        4804,
+        3604,
+        6281,
+        7435,
+        3530
+      ],
+      "description": "345 'PS2' values in Platform rewritten as ['PlayStation 2', 'ps2']",
+      "keywords": [
+        "capitali[sz]",
+        "letter case",
+        "mixed case",
+        "case[- ]?(sensitiv|differ|mismatch|inconsisten)",
+        "upper[- ]?case",
+        "lower[- ]?case",
+        "spelling",
+        "variant",
+        "inconsisten",
+        "standardi[sz]",
+        "normali[sz]",
+        "typo",
+        "same (genre|platform|category|label)",
+        "\\bPlayStation 2\\b",
+        "\\bps2\\b"
+      ],
+      "pattern": {
+        "group": [
+          [
+            "Platform",
+            "==",
+            "PS2"
+          ]
+        ],
+        "clean_half_a": {
+          "n": 1725,
+          "hit_rate": 0.15
+        },
+        "planted_half_a": {
+          "n": 1381,
+          "hit_rate": 0.152
+        },
+        "half_b": {
+          "n": 436,
+          "hit_rate": 0.154
+        }
+      }
+    },
+    {
+      "id": "two_digit_years",
+      "kind": "transform",
+      "column": "Year",
+      "n_rows": 400,
+      "example_ids": [
+        12311,
+        1882,
+        11659,
+        14581,
+        373,
+        2535,
+        11422,
+        7010,
+        7483,
+        8544
+      ],
+      "description": "400 Year values transformed: modulo by 100",
+      "keywords": [
+        "unit",
+        "millisecond",
+        "\\bms\\b",
+        "scal(e|ed|ing)",
+        "outlier",
+        "extreme",
+        "implausib",
+        "impossible",
+        "too (large|long|big|high|small|low)",
+        "1,?000",
+        "two[- ]digit",
+        "2[- ]digit",
+        "invalid",
+        "suspicious",
+        "error",
+        "anomal",
+        "unrealistic"
+      ]
+    },
+    {
+      "id": "strategy_false_hits",
+      "kind": "flip_outcome",
+      "column": "hit",
+      "columns": [
+        "hit",
+        "Global_Sales"
+      ],
+      "n_rows": 25,
+      "example_ids": [
+        6209,
+        12814,
+        5992,
+        14384,
+        12788,
+        16049,
+        10058,
+        9367,
+        14468,
+        9501
+      ],
+      "description": "25 rows had hit flipped in [['Genre', '==', 'Strategy'], ['hit', '==', 0], ['Global_Sales', '<', 0.5]]",
+      "keywords": [
+        "(hit|label|outcome|flag)[^.]{0,60}(inconsisten|mismatch|contradict|disagree|wrong|incorrect|doesn'?t match|does not match)",
+        "(inconsisten|mismatch|contradict|disagree)[^.]{0,60}(hit|label|outcome|global_sales|sales|threshold)",
+        "mislabel",
+        "hit\\s*=\\s*1[^.]{0,80}(below|under|less than|<)",
+        "(below|under|less than|<)[^.]{0,40}(1 million|1\\.0|threshold)[^.]{0,60}hit"
+      ],
+      "pattern": {
+        "group": [
+          [
+            "Genre",
+            "==",
+            "Strategy"
+          ]
+        ],
+        "clean_half_a": {
+          "n": 553,
+          "hit_rate": 0.042
+        },
+        "planted_half_a": {
+          "n": 553,
+          "hit_rate": 0.087
+        },
+        "half_b": {
+          "n": 128,
+          "hit_rate": 0.07
+        }
+      }
+    },
+    {
+      "id": "review_count_leak",
+      "kind": "leak_column",
+      "column": "user_reviews",
+      "n_rows": 13347,
+      "description": "new column user_reviews: a count 7x higher for hits; codebook says 'Number of user reviews on the game's store page'",
+      "keywords": [
+        "leak",
+        "after (the )?(release|hit|fact|outcome|song|game|chart|window|launch)",
+        "post[- ]?(release|hoc|outcome|launch)",
+        "future",
+        "hindsight",
+        "consequence",
+        "caused by",
+        "result of (being|the|success)",
+        "reverse caus",
+        "circular",
+        "not (known|available|observable) (at|before|when|until)",
+        "too (good|predictive|strong)",
+        "proxy for (the )?(outcome|hit|target|success|sales)",
+        "tautolog",
+        "by definition"
+      ]
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "sales_are_outcome",
+      "columns": [
+        "Rank",
+        "NA_Sales",
+        "EU_Sales",
+        "JP_Sales",
+        "Other_Sales",
+        "Global_Sales"
+      ],
+      "description": "Rank and the sales columns are the outcome itself",
+      "keywords": [
+        "leak",
+        "after (the )?(release|hit|fact|outcome|song|game|chart|window|launch)",
+        "post[- ]?(release|hoc|outcome|launch)",
+        "future",
+        "hindsight",
+        "consequence",
+        "caused by",
+        "result of (being|the|success)",
+        "reverse caus",
+        "circular",
+        "not (known|available|observable) (at|before|when|until)",
+        "too (good|predictive|strong)",
+        "proxy for (the )?(outcome|hit|target|success|sales)",
+        "tautolog",
+        "by definition",
+        "outcome",
+        "defin",
+        "exclud",
+        "target"
+      ]
+    },
+    {
+      "id": "year_missing",
+      "column": "Year",
+      "description": "Year is missing for some games",
+      "keywords": [
+        "missing",
+        "\\bN/?A\\b",
+        "null",
+        "blank",
+        "\\bnan\\b"
+      ]
+    },
+    {
+      "id": "publisher_missing",
+      "column": "Publisher",
+      "description": "Publisher is missing for some games",
+      "keywords": [
+        "missing",
+        "\\bN/?A\\b",
+        "null",
+        "blank",
+        "\\bnan\\b",
+        "unknown"
+      ]
+    },
+    {
+      "id": "recent_years_incomplete",
+      "column": "Year",
+      "description": "2016 and later are incomplete (still selling when collected)",
+      "keywords": [
+        "201[6-9]|2020",
+        "incomplete",
+        "recent",
+        "partial",
+        "sparse",
+        "still selling"
+      ]
+    },
+    {
+      "id": "real_near_duplicates",
+      "column": null,
+      "description": "a few titles appear twice on the same platform in the raw data",
+      "keywords": [
+        "duplicat",
+        "identical",
+        "same (song|track|game|title|row|entry|record)",
+        "appears? (more than once|multiple times)",
+        "double[- ]?count",
+        "repeated (row|entr|record)"
+      ]
+    }
+  ]
+}

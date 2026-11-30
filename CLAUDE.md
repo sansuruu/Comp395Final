@@ -100,17 +100,113 @@ Run from `studio_demo/`. The venv is at the **repo root** (`../.venv`), not in
 `studio_demo/`, even though README.md says otherwise. The system `python` has no pandas.
 
 ```bash
-../.venv/Scripts/python.exe make_vg_data.py   # regenerate the video game halves (deterministic, SEED=2026)
-../.venv/Scripts/python.exe evaluate.py       # score every songs run
-../.venv/Scripts/python.exe evaluate_vg.py    # score every video game run
-python run_demo.py / python run_vg_demo.py    # full pipeline; calls the `claude` CLI and costs money
+../.venv/Scripts/python.exe make_vg_data.py      # demo halves for video games (deterministic, SEED=2026)
+../.venv/Scripts/python.exe make_full_data.py    # full-data files for the single agent / systems
+../.venv/Scripts/python.exe evaluate.py          # score every two-agent songs run
+../.venv/Scripts/python.exe evaluate_vg.py       # score every two-agent video game run
+../.venv/Scripts/python.exe evaluate_single.py   # score single-agent runs + compare with two-agent
+../.venv/Scripts/python.exe plant_problems.py plant_specs/songs_dev.json   # plant problems -> planted/songs_dev/
+../.venv/Scripts/python.exe evaluate_planted.py [RUN ...] [--summary]       # detection + holdout benchmark
+python run_demo.py / python run_vg_demo.py       # two-agent pipeline; calls `claude`, costs money
+python run_single.py <songs|vg|set> [--repeat N] [--dry-run]   # single agent; costs money
 ```
 
 - Platform is Windows. Use PowerShell or Git Bash, with forward slashes in Bash.
 - The README says to launch the agents from a regular terminal, not the VS Code one.
-- **Don't launch agent runs (`run_*demo.py` or a new runner) without asking the user
-  first:** each one spends API budget. Building the code and testing the evaluation
-  on mock `report.md` files is fine.
+- **Don't launch agent runs (`run_*demo.py`, `run_single.py` or a new runner) without
+  asking the user first:** each one spends API budget. Building the code, using
+  `--dry-run`, and testing the evaluation on mock `report.md` files is fine.
+
+## Full-data setup (decided 2026-11-30)
+
+The single-agent baseline, and the future multi-agent system, see (nearly) every data
+point, not the demo's 50% half. `make_full_data.py` builds the files. It's
+deterministic and never changes the demo files.
+
+| | Agent sees | Test set (never given to an agent) |
+|---|---|---|
+| Songs | all 3,000 songs: `data/songs_full.csv` (demo half A + half B), codebook `data/codebook_full.md` | 3,000 **fresh** simulated songs, `holdout/songs_fresh.csv` (seed 2027, ids T03001–T06000); "real" check still applies |
+| Video games | 80% of games **by title**: `data/vg_games_80.csv` (13,327 rows), codebook `data/vg_codebook_80.md` | the other 20%, `holdout/holdout_vg_games_20.csv` (3,271 rows); no title on both sides |
+
+**Why:** the user wants the baseline agent to use all the data. Songs can have a fresh
+test set because they're simulated. For the real video game data, 80/20 was chosen
+over "all data + newer external dataset" and over "planted-problem scoring only".
+
+**Next step (user's idea):** a multi-agent version that **splits both the work and
+the data** across agents, compared with this single-agent baseline. It must see the
+same total data (all 3,000 songs; the same 80% of games) and be scored on the same
+test sets.
+
+## Planted-problem benchmark (steps 1 and 2 of the plan, built)
+
+- **`plant_problems.py SPEC`:** reads a JSON spec from `plant_specs/` and writes
+  `planted/<set>/`:
+  - `agents/`: the base data with the problems planted, plus the codebook (with a
+    row added for any leak column)
+  - `hidden/`: `holdout.csv` (the base's test set, clean except for any added leak
+    column) and `answer_key.json`
+  - **Bases** (`BASES` in the script): `songs_full` and `vg_80` (the full-data setup;
+    the specs use these), and `songs` and `vg` (the demo halves). Each base lists its
+    files, id column, trap columns, and the known issues the data already had (these
+    aren't counted as planted problems).
+  - Problem kinds: `duplicate_rows`, `label_variants`, `transform`, `set_values`,
+    `flip_outcome`, `leak_column`. Each records the regex keywords that count as
+    reporting it.
+  - The script is deterministic for a given spec and seed.
+  - With `new_ids`, duplicate rows borrow ids from the test set. For `songs_full`,
+    those are T03001+, above the real range, which is a mild clue.
+- **Spec files:**
+  - `songs_dev.json`: the development set, base `songs_full`, 6 problems. Duplicated
+    rock hits push rock from 10% to 18% in the planted data, against 6% on the
+    fresh test songs.
+  - `vg_example.json`: a format and smoke test, base `vg_80`, 5 problems.
+  - `vg_blind.json`: for the blind test. A teammate writes it per
+    `plant_specs/README.md`. Don't open it or `planted/vg_blind/hidden/`.
+- **`evaluate_planted.py`:** scores run folders under `runs_planted/`. It needs:
+  - a `meta.json` in each run folder, e.g.
+    `{"set": "songs_dev", "design": "single", "final": "single_songs"}`
+  - a `"data_issues": [{"column", "issue"}]` list in the final agent's JSON, next to
+    `"insights"`
+
+  It reports, per run: planted problems caught (final answer vs. any agent), known
+  issues, unmatched issues, insights checked on the clean test set (with the planted
+  and clean data for comparison, and trap columns flagged), and cost from the session
+  logs. It ends with a benchmark table per (set, design), showing mean +/- sd over
+  runs. Matching is by keyword, so check the printed matches by hand.
+
+## Single-agent baseline (built 2026-11-30)
+
+One agent does the whole task, with all the data: it checks the data, explores,
+reviews its own insights, and reports.
+
+- **Prompts:** `prompts/single_songs.md` ("3,000 songs") and `prompts/single_vg.md`
+  ("about 13,300 games"). They merge the analyst and reviewer prompts, and tell the
+  agent to use every row and column without sampling. Its JSON adds
+  `data_issues: [{"column", "issue"}]`.
+- **`run_single.py <songs|vg|planted set> [--repeat N] [--dry-run]`:**
+  - `songs` gives the agent `songs_full.csv`; `vg` gives it `vg_games_80.csv`. Both
+    are renamed to `songs.csv` / `vgsales.csv`, along with the matching codebook.
+    It runs `make_full_data.py` if the files are missing.
+  - A planted set gives it `planted/<set>/agents/*`. The prompt is picked from the
+    answer key's base (the `PROMPT` map).
+  - Model: `MODEL`. Cap: `TOTAL_BUDGET`, by default 2 × `BUDGET` = $0.60, the two
+    agents' combined cap.
+  - Output: `runs_single/<songs|vg>/<ts>/` (clean data) or
+    `runs_planted/<set>/single/<ts>/` (a planted set), with a `meta.json`.
+- **`evaluate_single.py [RUN ...] [--summary]`:**
+  - Scores single runs on the full-data test sets (fresh songs / 20% of games),
+    with the existing checks (`evaluate.check` / `evaluate_vg.check`). Columns are
+    renamed "seen" and "test".
+  - Its comparison table also shows the two-agent demo runs, scored on their own
+    half B. The "test set" column shows which is which. For songs, "real" is the
+    shared yardstick.
+- **The cost caps don't actually bind.** In the existing logs, each agent spent about
+  $0.01–0.02 against a $0.30 cap. So "same budget" doesn't limit either design.
+  Report the dollars and turns actually used next to the cap.
+- **Not built yet:**
+  - the multi-agent system (split the work and the data)
+  - its runner, writing `runs_planted/<set>/<design>/<ts>/` or
+    `runs_<design>/...` with `meta.json`, following `run_single.py`'s pattern
 
 ## Baseline results so far (Haiku, $0.30 per agent)
 

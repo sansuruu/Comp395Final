@@ -1,0 +1,22 @@
+{
+  "set": "vg_example",
+  "base": "vg_80",
+  "seed": 5,
+  "problems": [
+    {"id": "dup_puzzle_hits", "kind": "duplicate_rows",
+     "where": [["Genre", "==", "Puzzle"], ["hit", "==", 1]], "n": 20, "new_ids": true,
+     "pattern": [["Genre", "==", "Puzzle"]]},
+    {"id": "ps2_spelling", "kind": "label_variants", "column": "Platform",
+     "value": "PS2", "variants": ["PlayStation 2", "ps2"], "frac": 0.2,
+     "pattern": [["Platform", "==", "PS2"]]},
+    {"id": "two_digit_years", "kind": "transform", "column": "Year",
+     "op": "modulo", "by": 100, "frac": 0.03},
+    {"id": "strategy_false_hits", "kind": "flip_outcome",
+     "where": [["Genre", "==", "Strategy"], ["hit", "==", 0], ["Global_Sales", "<", 0.5]], "n": 25,
+     "related_columns": ["Global_Sales"],
+     "pattern": [["Genre", "==", "Strategy"]]},
+    {"id": "review_count_leak", "kind": "leak_column", "name": "user_reviews",
+     "base": 40, "hit_multiplier": 7, "sigma": 0.6,
+     "codebook": "Number of user reviews on the game's store page"}
+  ]
+}
