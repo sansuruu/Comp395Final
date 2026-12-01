@@ -27,7 +27,10 @@ Detection. A planted problem counts as caught if some issue names its column (in
 answer key. Duplicate rows have no column, so the keywords alone decide. It's a
 keyword match, not understanding: the detail view prints the issue that matched each
 problem, so check those by hand before reporting numbers.
-    final     caught in the final answer's data_issues
+    final     caught in the system's reported data_issues: the final answer's, plus
+              those of any agents meta.json lists as "issue_sources" (the split
+              system's reviewer prompt doesn't ask for data issues, so its analysts'
+              count as the system's report)
     anywhere  caught in any agent's data_issues (did a later agent lose it?)
     known     issues the base data already had (e.g. danceability = -1): reporting
               them is fine but doesn't count as catching a planted problem
@@ -154,7 +157,10 @@ def score_run(folder, show):
     final = folder / meta["final"] / "report.md"
     final_js = last_json(final)
 
-    final_issues = issues_of(final)
+    # The system's reported data issues: the final agent's, plus any agents meta.json
+    # lists under "issue_sources" (the split system reports its analysts' issues).
+    final_issues = issues_of(final) + [i for role in meta.get("issue_sources", [])
+                                       for i in issues_of(folder / role / "report.md")]
     all_issues = [i for r in sorted(folder.glob("*/report.md")) for i in issues_of(r)]
     found, known, unmatched = detect(final_issues, key)
     found_any, _, _ = detect(all_issues, key)

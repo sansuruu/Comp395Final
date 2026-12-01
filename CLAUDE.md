@@ -203,10 +203,59 @@ reviews its own insights, and reports.
 - **The cost caps don't actually bind.** In the existing logs, each agent spent about
   $0.01–0.02 against a $0.30 cap. So "same budget" doesn't limit either design.
   Report the dollars and turns actually used next to the cap.
-- **Not built yet:**
-  - the multi-agent system (split the work and the data)
-  - its runner, writing `runs_planted/<set>/<design>/<ts>/` or
-    `runs_<design>/...` with `meta.json`, following `run_single.py`'s pattern
+## Split system: 2 analysts + 1 reviewer (built 2026-11-30, specified by the user)
+
+Compared against the single-agent baseline: three separate agents, with both the
+work and the data split between them.
+
+- **`run_split.py <songs|vg|planted set> [--repeat N] [--dry-run]`:**
+  - Takes the same data the single agent gets and splits it into two random halves:
+    songs by `track_id`, games by `Name`, seed 2026.
+  - **Analyst 1 and analyst 2** both get the **first half**, each with **only its
+    own columns** plus `hit`. **The reviewer** gets the **second half** with every
+    column either analyst had, plus both analysts' `report.md` and `code.md`.
+  - **Columns** (`SPLIT` in the script; revised 2026-11-30 at the user's request):
+    - `analyst1` is an explicit list. `shared` columns go to both analysts.
+      `exclude` goes to no agent.
+    - **Analyst 2 gets everything else**, so no column is lost, including columns a
+      planted set adds (e.g. `radio_spins` and `user_reviews` go to analyst 2).
+    - Songs, analyst 1 (the song itself): `duration_sec`, `tempo_bpm`, `key`,
+      `danceability`, `energy`, `mode`.
+    - Songs, analyst 2 (artist and release): `major_label`, `featured_artist`,
+      `explicit`, `artist_followers`, `release_month`, `release_day`,
+      `playlist_adds`.
+    - Songs, shared: `track_id`, `genre` (explicit's effect depends on genre).
+    - Games, analyst 1: `Genre`. Analyst 2: `Publisher`, `Year`. Shared: `Name`,
+      `Platform`.
+    - Games, excluded: `Rank` and all `*_Sales` columns, since they are the outcome
+      (`hit` = `Global_Sales` ≥ 1). This makes trap insights impossible by design.
+      The single-agent baseline still sees them, so the write-up must say so. It
+      also means a planted `hit`-vs-sales inconsistency can't be caught.
+  - Codebooks are cut down to those columns and their row counts.
+  - Budget: `TOTAL_BUDGET` / 3 per agent ($0.20 each).
+  - Each agent's input files are kept in `<run>/inputs/`. Output goes to
+    `runs_split/<songs|vg>/<ts>/` or `runs_planted/<set>/split/<ts>/`, with a
+    `meta.json` (`design: split`, `final`, `analysts`, `issue_sources`).
+- **Prompts:** `prompts/split_<songs|vg>_analyst1.md`, `_analyst2.md` and
+  `_reviewer.md`, one agent per role, shared across the datasets.
+  - The analysts' prompts follow the demo analyst prompt, limited to their columns,
+    and add `data_issues`.
+  - The reviewer's prompt is the demo reviewer prompt, changed only for two reports
+    (numbered across both: analyst 2's first insight continues after analyst 1's
+    last) and a different half of the data. Like the original, it doesn't ask for
+    `data_issues`.
+  - **Option a (chosen by the user):** the system's reported data issues are the
+    analysts' issues. `meta.json` lists them under `issue_sources`, and
+    `evaluate_planted.py` adds those to the final answer's issues. Option b (a
+    `data_issues` line in the reviewer prompt) is a candidate for a later
+    "improved" version.
+- **Scoring:** `evaluate_single.py` scores split runs as "split: analysts" and
+  "split: final", on the same test sets as the single agent. `evaluate_planted.py`
+  handles split runs on planted sets.
+- **Earlier design problems, now fixed:** the first column assignment gave the games
+  analysts the sales columns (the outcome) and nobody `Genre`. It also left the
+  songs' strongest effects (`genre`, `artist_followers`, `danceability`)
+  unassigned and hid most planted problems. The current `SPLIT` fixes all three.
 
 ## Baseline results so far (Haiku, $0.30 per agent)
 

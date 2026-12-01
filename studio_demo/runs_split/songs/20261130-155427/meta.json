@@ -1,0 +1,16 @@
+{
+  "dataset": "songs",
+  "design": "split",
+  "final": "split_songs_reviewer",
+  "analysts": [
+    "split_songs_analyst1",
+    "split_songs_analyst2"
+  ],
+  "issue_sources": [
+    "split_songs_analyst1",
+    "split_songs_analyst2"
+  ],
+  "model": "claude-haiku-5-5",
+  "budget_usd": 0.6,
+  "budget_per_agent_usd": 0.2
+}
