@@ -1,0 +1,7 @@
+{
+  "dataset": "vg",
+  "design": "single",
+  "final": "single_vg",
+  "model": "claude-haiku-5-5",
+  "budget_usd": 0.6
+}

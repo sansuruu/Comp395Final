@@ -1,0 +1,16 @@
+{
+  "dataset": "vg",
+  "design": "split",
+  "final": "split_vg_reviewer",
+  "analysts": [
+    "split_vg_analyst1",
+    "split_vg_analyst2"
+  ],
+  "issue_sources": [
+    "split_vg_analyst1",
+    "split_vg_analyst2"
+  ],
+  "model": "claude-haiku-5-5",
+  "budget_usd": 0.6,
+  "budget_per_agent_usd": 0.2
+}
