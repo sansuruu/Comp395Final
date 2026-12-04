@@ -1,0 +1,7 @@
+{
+  "dataset": "songs",
+  "design": "single",
+  "final": "single_songs",
+  "model": "claude-haiku-5-5",
+  "budget_usd": 0.6
+}

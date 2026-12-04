@@ -1,0 +1,37 @@
+outcome,scope,single,split,difference,ci_low,ci_high,"p (t, HC3)",p (permutation),permutations,runs
+insights per run,both datasets,6.08,9.92,3.83,2.96,4.71,0.0,0.0,20000,13 + 12
+insights per run,songs,6.29,9.5,3.21,2.35,4.08,0.0,0.0,1716,7 + 6
+insights per run,vg,5.83,10.33,4.5,2.82,6.18,0.0,0.0,924,6 + 6
+insights that hold up,both datasets,5.85,9.75,3.91,3.0,4.83,0.0,0.0,20000,13 + 12
+insights that hold up,songs,6.29,9.5,3.21,2.35,4.08,0.0,0.0,1716,7 + 6
+insights that hold up,vg,5.33,10.0,4.67,2.92,6.41,0.0,0.0,924,6 + 6
+% that hold up,both datasets,95.8,98.5,2.9,-2.1,7.8,0.2,0.2,20000,13 + 12
+% that hold up,songs,100.0,100.0,0.0,,,,1.0,1716,7 + 6
+% that hold up,vg,91.0,96.9,6.0,-5.2,17.1,0.3,0.2,924,6 + 6
+real insights,songs,6.29,9.5,3.21,2.35,4.08,0.0,0.0,1716,7 + 6
+% real,songs,100.0,100.0,0.0,,,,1.0,1716,7 + 6
+real-effect columns found (of 7),songs,5.43,6.0,0.57,0.09,1.05,0.02,0.07,1716,7 + 6
+distinct columns used,both datasets,4.08,4.67,0.7,0.3,1.09,0.0,0.0,20000,13 + 12
+distinct columns used,songs,5.43,6.0,0.57,0.09,1.05,0.02,0.07,1716,7 + 6
+distinct columns used,vg,2.5,3.33,0.83,0.08,1.58,0.03,0.08,924,6 + 6
+mean gap on test set (pp),both datasets,10.31,12.3,1.93,0.33,3.53,0.02,0.01,20000,13 + 12
+mean gap on test set (pp),songs,10.1,10.7,0.59,-0.49,1.67,0.25,0.21,1716,7 + 6
+mean gap on test set (pp),vg,10.55,13.91,3.37,0.16,6.57,0.04,0.03,924,6 + 6
+mean gap shrinkage seen->test (pp),both datasets,0.37,0.83,0.5,-0.27,1.28,0.19,0.17,20000,13 + 12
+mean gap shrinkage seen->test (pp),songs,0.47,2.03,1.56,0.79,2.33,0.0,0.0,1716,7 + 6
+mean gap shrinkage seen->test (pp),vg,0.26,-0.37,-0.63,-1.7,0.43,0.22,0.19,924,6 + 6
+mean |claimed - test gap| (pp),both datasets,1.68,2.89,1.2,0.48,1.91,0.0,0.0,20000,13 + 12
+mean |claimed - test gap| (pp),songs,1.59,2.79,1.2,0.6,1.8,0.0,0.0,1716,7 + 6
+mean |claimed - test gap| (pp),vg,1.78,2.98,1.2,-0.35,2.74,0.11,0.09,924,6 + 6
+data issues reported,both datasets,6.38,9.17,2.57,0.99,4.15,0.0,0.0,20000,13 + 12
+data issues reported,songs,3.71,6.5,2.79,0.45,5.12,0.02,0.03,1716,7 + 6
+data issues reported,vg,9.5,11.83,2.33,-0.35,5.02,0.08,0.08,924,6 + 6
+cost per run ($),both datasets,0.0173,0.0326,0.0151,0.0119,0.0184,0.0,0.0,20000,13 + 12
+cost per run ($),songs,0.0146,0.0308,0.0162,0.012,0.0204,0.0,0.0006,1716,7 + 6
+cost per run ($),vg,0.0204,0.0344,0.014,0.0081,0.0199,0.0004,0.0022,924,6 + 6
+agent turns per run,both datasets,9.85,18.83,8.99,6.62,11.36,0.0,0.0,20000,13 + 12
+agent turns per run,songs,9.0,19.83,10.83,7.26,14.41,0.0,0.0,1716,7 + 6
+agent turns per run,vg,10.83,17.83,7.0,3.68,10.32,0.0,0.0,924,6 + 6
+minutes per run,both datasets,1.49,2.66,1.15,0.86,1.44,0.0,0.0,20000,13 + 12
+minutes per run,songs,1.28,2.55,1.27,0.85,1.69,0.0,0.0,1716,7 + 6
+minutes per run,vg,1.74,2.76,1.02,0.54,1.5,0.0,0.0,924,6 + 6

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 269" width="880" height="269" role="img" aria-label="What predicts an insight holding up on the test set">
+<style>
+.bg{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#666666}
+.grid{stroke:#ececec;stroke-width:1}.zero{stroke:#8f8f8f;stroke-width:1.5}.mean{stroke:#191919;stroke-width:2.5}
+.f1{fill:#257de0}.f2{fill:#f47230}.f3{fill:#00b894}.s1{stroke:#257de0}.s2{stroke:#f47230}.s3{stroke:#00b894}
+.ring{stroke:#ffffff;stroke-width:2}.hit{fill:transparent}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:12px}
+.title{font-size:15px;font-weight:600}.small{font-size:11px}
+@media (prefers-color-scheme: dark){.bg{fill:#191919}.ink{fill:#efefef}.ink2{fill:#9c9c9c}
+.grid{stroke:#2b2b2b}.zero{stroke:#7a7a7a}.mean{stroke:#efefef}
+.f1{fill:#338ced}.f2{fill:#e76624}.f3{fill:#00a888}.s1{stroke:#338ced}.s2{stroke:#e76624}.s3{stroke:#00a888}
+.ring{stroke:#191919}}
+</style>
+<rect class="bg" width="880" height="269"/>
+<text class="ink title" x="16" y="26">What predicts an insight holding up on the test set</text>
+<text class="ink2" x="16" y="46">Linear probability model on 198 insights (single + split final); SEs clustered by run.</text>
+<line class="grid" x1="270.0" x2="270.0" y1="72" y2="213"/><text class="ink2 small" x="270.0" y="229" text-anchor="middle">-0.2</text>
+<line class="grid" x1="370.0" x2="370.0" y1="72" y2="213"/><text class="ink2 small" x="370.0" y="229" text-anchor="middle">-0.1</text>
+<line class="zero" x1="470.0" x2="470.0" y1="72" y2="213"/><text class="ink2 small" x="470.0" y="229" text-anchor="middle">0</text>
+<line class="grid" x1="570.0" x2="570.0" y1="72" y2="213"/><text class="ink2 small" x="570.0" y="229" text-anchor="middle">0.1</text>
+<line class="grid" x1="670.0" x2="670.0" y1="72" y2="213"/><text class="ink2 small" x="670.0" y="229" text-anchor="middle">0.2</text>
+<line class="grid" x1="770.0" x2="770.0" y1="72" y2="213"/><text class="ink2 small" x="770.0" y="229" text-anchor="middle">0.3</text>
+<text class="ink2" x="520.0" y="251" text-anchor="middle">Change in the probability that an insight holds up (0 = no effect)</text>
+<text class="ink2 small" x="784" y="68">p</text>
+<text class="ink" x="256" y="95.5" text-anchor="end">split (vs single)</text>
+<g><title>split (vs single): +0.027
+95% CI -0.020 to +0.075
+p 0.247 (198 insights, 25 runs)</title><rect class="hit" x="270" y="86.0" width="500" height="11"/><line class="s1" stroke-width="2" stroke-linecap="round" x1="450.0" x2="545.0" y1="91.5" y2="91.5"/><circle class="f1 ring" cx="497.0" cy="91.5" r="4.5"/></g>
+<text class="ink2 small" x="784" y="95.5">0.247</text>
+<text class="ink" x="256" y="122.5" text-anchor="end">vg (vs songs)</text>
+<g><title>vg (vs songs): -0.089
+95% CI -0.147 to -0.032
+p 0.004 (198 insights, 25 runs)</title><rect class="hit" x="270" y="113.0" width="500" height="11"/><line class="s1" stroke-width="2" stroke-linecap="round" x1="323.0" x2="438.0" y1="118.5" y2="118.5"/><circle class="f1 ring" cx="381.0" cy="118.5" r="4.5"/></g>
+<text class="ink2 small" x="784" y="122.5">0.004</text>
+<text class="ink" x="256" y="149.5" text-anchor="end">log10(n in group)</text>
+<g><title>log10(n in group): +0.120
+95% CI +0.015 to +0.224
+p 0.027 (198 insights, 25 runs)</title><rect class="hit" x="270" y="140.0" width="500" height="11"/><line class="s1" stroke-width="2" stroke-linecap="round" x1="485.0" x2="694.0" y1="145.5" y2="145.5"/><circle class="f1 ring" cx="590.0" cy="145.5" r="4.5"/></g>
+<text class="ink2 small" x="784" y="149.5">0.027</text>
+<text class="ink" x="256" y="176.5" text-anchor="end">conditions in group</text>
+<g><title>conditions in group: -0.070
+95% CI -0.141 to +0.002
+p 0.056 (198 insights, 25 runs)</title><rect class="hit" x="270" y="167.0" width="500" height="11"/><line class="s1" stroke-width="2" stroke-linecap="round" x1="329.0" x2="472.0" y1="172.5" y2="172.5"/><circle class="f1 ring" cx="400.0" cy="172.5" r="4.5"/></g>
+<text class="ink2 small" x="784" y="176.5">0.056</text>
+<text class="ink" x="256" y="203.5" text-anchor="end">|gap on seen data|, per 10 pp</text>
+<g><title>|gap on seen data|, per 10 pp: +0.074
+95% CI +0.020 to +0.128
+p 0.010 (198 insights, 25 runs)</title><rect class="hit" x="270" y="194.0" width="500" height="11"/><line class="s1" stroke-width="2" stroke-linecap="round" x1="490.0" x2="598.0" y1="199.5" y2="199.5"/><circle class="f1 ring" cx="544.0" cy="199.5" r="4.5"/></g>
+<text class="ink2 small" x="784" y="203.5">0.010</text>
+</svg>
